@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobTrack Pro | Application Manager</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/dragula/3.7.3/dragula.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <h1><i class="fas fa-briefcase"></i> JobTrack Pro</h1>
+                <div class="stats-card">
+                    <div class="stat-item">
+                        <span id="total-apps">0</span>
+                        <small>Total</small>
+                    </div>
+                    <div class="stat-item">
+                        <span id="active-apps">0</span>
+                        <small>Active</small>
+                    </div>
+                </div>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search applications...">
+                <button id="export-btn"><i class="fas fa-file-export"></i> Export</button>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <div class="kanban-board">
+                <div class="kanban-column" data-status="wishlist">
+                    <div class="column-header">
+                        <h2><i class="fas fa-star"></i> Wishlist</h2>
+                        <span class="counter">0</span>
+                    </div>
+                    <div class="cards-container" id="wishlist-column"></div>
+                    <button class="add-card-btn" data-status="wishlist">+ Add Application</button>
+                </div>
+                
+                <div class="kanban-column" data-status="applied">
+                    <div class="column-header">
+                        <h2><i class="fas fa-paper-plane"></i> Applied</h2>
+                        <span class="counter">0</span>
+                    </div>
+                    <div class="cards-container" id="applied-column"></div>
+                    <button class="add-card-btn" data-status="applied">+ Add Application</button>
+                </div>
+                
+                <div class="kanban-column" data-status="interview">
+                    <div class="column-header">
+                        <h2><i class="fas fa-comments"></i> Interview</h2>
+                        <span class="counter">0</span>
+                    </div>
+                    <div class="cards-container" id="interview-column"></div>
+                    <button class="add-card-btn" data-status="interview">+ Add Application</button>
+                </div>
+                
+                <div class="kanban-column" data-status="offer">
+                    <div class="column-header">
+                        <h2><i class="fas fa-handshake"></i> Offer</h2>
+                        <span class="counter">0</span>
+                    </div>
+                    <div class="cards-container" id="offer-column"></div>
+                    <button class="add-card-btn" data-status="offer">+ Add Application</button>
+                </div>
+                
+                <div class="kanban-column" data-status="rejected">
+                    <div class="column-header">
+                        <h2><i class="fas fa-times-circle"></i> Rejected</h2>
+                        <span class="counter">0</span>
+                    </div>
+                    <div class="cards-container" id="rejected-column"></div>
+                    <button class="add-card-btn" data-status="rejected">+ Add Application</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Application Modal -->
+        <div class="modal" id="application-modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h2 id="modal-title">Add New Application</h2>
+                <form id="application-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="company">Company *</label>
+                            <input type="text" id="company" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="position">Position *</label>
+                            <input type="text" id="position" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location">
+                        </div>
+                        <div class="form-group">
+                            <label for="salary">Salary Range</label>
+                            <input type="text" id="salary">
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Application Date *</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="status">Status *</label>
+                            <select id="status" required>
+                                <option value="wishlist">Wishlist</option>
+                                <option value="applied">Applied</option>
+                                <option value="interview">Interview</option>
+                                <option value="offer">Offer</option>
+                                <option value="rejected">Rejected</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="job-url">Job Posting URL</label>
+                            <input type="url" id="job-url">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="notes">Notes</label>
+                            <textarea id="notes" rows="4"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancel-btn">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Application</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Analytics Panel -->
+        <div class="analytics-panel">
+            <div class="analytics-header">
+                <h3><i class="fas fa-chart-bar"></i> Application Analytics</h3>
+                <div class="time-filters">
+                    <button class="time-filter active" data-range="7">7 Days</button>
+                    <button class="time-filter" data-range="30">30 Days</button>
+                    <button class="time-filter" data-range="90">90 Days</button>
+                </div>
+            </div>
+            <div class="analytics-content">
+                <div class="chart-container">
+                    <canvas id="status-chart"></canvas>
+                </div>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value" id="response-rate">0%</div>
+                        <div class="metric-label">Response Rate</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="offer-rate">0%</div>
+                        <div class="metric-label">Offer Rate</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="avg-response-time">0</div>
+                        <div class="metric-label">Avg. Response (days)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dragula/3.7.3/dragula.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
