@@ -26,8 +26,11 @@ image.png
 
 ## 📂 Folder Structure
 jobtrack-pro/
+
 │
 ├── index.html # Main HTML structure
+
 ├── style.css # Custom CSS styles
+
 ├── script.js # App logic (adding, deleting, editing jobs)
 
