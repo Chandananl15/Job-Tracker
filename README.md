@@ -28,6 +28,7 @@ image.png
 jobtrack-pro/
 
 │
+
 ├── index.html # Main HTML structure
 
 ├── style.css # Custom CSS styles
